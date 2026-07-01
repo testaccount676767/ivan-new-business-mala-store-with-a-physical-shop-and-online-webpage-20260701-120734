@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ivan's Mala Store | Artisan Mala Dining in Singapore CBD</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #d94135;
+    --primary-dark: #a92f28;
+    --accent: #f2e6d9;
+    --text-dark: #2e2e2e;
+    --text-light: #555555;
+    --bg-light: #fff6f1;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; font-family: 'Poppins', sans-serif; background: var(--bg-light); color: var(--text-dark); line-height: 1.5; scroll-behavior: smooth;
+  }
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 8px rgb(217 65 53 / 0.4);
+  }
+  header h1 {
+    font-weight: 600;
+    font-size: 1.9rem;
+    letter-spacing: 2px;
+    margin: 0;
+  }
+  nav {
+    margin-top: 0.5rem;
+  }
+  nav a {
+    color: #f6c9bb;
+    text-decoration: none;
+    margin: 0 0.7rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+  }
+  nav a:hover, nav a:focus {
+    color: #fff;
+    outline: none;
+  }
+  main {
+    max-width: 980px;
+    margin: 2rem auto 4rem;
+    padding: 0 1rem;
+  }
+  section {
+    margin-bottom: 3.5rem;
+  }
+  h2 {
+    color: var(--primary-dark);
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 0.15em;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  /* Intro */
+  #intro {
+    text-align: center;
+    color: var(--text-dark);
+  }
+  #intro p {
+    max-width: 600px;
+    margin: 1rem auto 0;
+    font-size: 1.1rem;
+  }
+  #intro img {
+    margin-top: 1.5rem;
+    max-width: 280px;
+    border-radius: 10px;
+    box-shadow: 0 8px 14px rgb(217 65 53 / 0.3);
+  }
+  /* Menu */
+  #menu .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 1.6rem;
+  }
+  .menu-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgb(217 65 53 / 0.15);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .menu-card:hover, .menu-card:focus-within {
+    transform: translateY(-6px);
+    outline: none;
+  }
+  .menu-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+  }
+  .menu-card-content {
+    padding: 1rem 1rem 1.3rem;
+  }
+  .menu-card-content h3 {
+    margin: 0 0.3rem 0.3rem;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 1.15rem;
+  }
+  .menu-card-content p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-light);
+  }
+  /* About Us */
+  #about p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1rem;
+    color: var(--text-dark);
+  }
+  /* Location */
+  #location iframe {
+    max-width: 100%;
+    border: 0;
+    border-radius: 10px;
+    height: 280px;
+    box-shadow: 0 8px 12px rgb(217 65 53 / 0.25);
+  }
+  #location address {
+    margin-top: 0.8rem;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+    text-align: center;
+  }
+  /* Testimonials */
+  #testimonials .testimonial-list {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  .testimonial {
+    background: white;
+    border-radius: 10px;
+    padding: 1.3rem 1.4rem;
+    box-shadow: 0 4px 12px rgb(217 65 53 / 0.12);
+    font-style: italic;
+    position: relative;
+  }
+  .testimonial::before {
+    content: "“";
+    font-size: 3rem;
+    position: absolute;
+    top: 6px;
+    left: 12px;
+    color: var(--primary);
+    font-family: serif;
+  }
+  .testimonial p {
+    margin: 0 0 1rem 2.2rem;
+    color: var(--text-dark);
+  }
+  .testimonial cite {
+    display: block;
+    margin-left: 2.2rem;
+    font-weight: 600;
+    font-style: normal;
+    color: var(--primary-dark);
+  }
+  /* Contact & Reservation */
+  #contact form {
+    max-width: 440px;
+    margin: 0 auto;
+    background: white;
+    padding: 1.9rem 2rem 2.3rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgb(217 65 53 / 0.18);
+  }
+  #contact form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--primary-dark);
+  }
+  #contact form input, #contact form textarea {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    margin-bottom: 1.1rem;
+    border: 2px solid var(--primary);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    outline-offset: 2px;
+    font-family: inherit;
+  }
+  #contact form textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  #contact form button {
+    background: var(--primary);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.65rem 1.6rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  #contact form button:focus-visible {
+    outline: 3px solid #ffa399;
+    outline-offset: 2px;
+  }
+  #contact form button:hover {
+    background: var(--primary-dark);
+  }
+  #contact .status-message {
+    margin-top: -0.25rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 20px;
+    color: var(--primary-dark);
+  }
+  /* Newsletter & Update email */
+  #newsletter {
+    background: white;
+    max-width: 800px;
+    margin: 2rem auto 4rem;
+    padding: 2rem 2rem 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 7px 20px rgb(217 65 53 / 0.22);
+  }
+  #newsletter h3 {
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .form-group-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+  .form-group-inline input[type="text"],
+  .form-group-inline input[type="email"] {
+    flex: 1 1 180px;
+    max-width: 280px;
+    padding: 0.47rem 0.65rem;
+    border-radius: 6px;
+    border: 2px solid var(--primary);
+    font-family: inherit;
+    font-size: 1rem;
+    outline-offset: 3px;
+  }
+  .form-group-inline button {
+    flex: 0 0 auto;
+    padding: 0.53rem 1.4rem;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .form-group-inline button:hover, .form-group-inline button:focus-visible {
+    background: var(--primary-dark);
+    outline: none;
+  }
+  .newsletter-status, .update-status {
+    height: 20px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    text-align: center;
+    margin-top: 0.6rem;
+    min-height: 22px;
+  }
+  /* Footer */
+  footer {
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 1rem 1rem 1.7rem;
+    background: var(--primary);
+    color: white;
+  }
+  footer a {
+    color: #f6c9bb;
+    text-decoration: underline;
+  }
+  /* Social share */
+  .social-share {
+    margin: 1.4rem 0 -0.3rem;
+    text-align: center;
+  }
+  .social-share button {
+    background: var(--primary);
+    border: none;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    text-transform: uppercase;
+    margin: 0 0.15rem;
+    transition: background-color 0.3s ease;
+  }
+  .social-share button:hover, .social-share button:focus-visible {
+    background: var(--primary-dark);
+    outline: none;
+  }
+  /* Responsive */
+  @media (max-width: 480px) {
+    #intro img {
+      max-width: 100%;
+    }
+    .form-group-inline {
+      flex-direction: column;
+      align-items: center;
+    }
+    .form-group-inline input, .form-group-inline button {
+      max-width: 100%;
+      flex: 1 1 auto;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ivan's Mala Store</h1>
+  <nav aria-label="Primary navigation">
+    <a href="#intro">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#location">Location</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+  <section id="intro" tabindex="-1" aria-label="Introduction to Ivan's Mala Store">
+    <h2>Welcome to Ivan's Mala Store</h2>
+    <p>Your artisan mala food destination in Singapore's CBD.<br />Experience fiery, fragrant, and authentic mala dishes crafted to perfection — featuring fresh fish, tender chicken, flavorful pork, and delicious hotpot specials. Perfect for busy professionals craving bold flavors during the workday.</p>
+    <img src="https://images.unsplash.com/photo-1578429959292-d844bf0f0db6?auto=format&fit=crop&w=440&q=80" alt="Delicious Mala Fish dish garnished and served" loading="lazy" />
+  </section>
+
+  <section id="menu" aria-label="Our Artisan Mala Food Menu">
+    <h2>Our Menu</h2>
+    <div class="grid" role="list">
+      <article class="menu-card" role="listitem" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="Artisan Mala Fish dish" loading="lazy" />
+        <div class="menu-card-content">
+          <h3>Mala Fish</h3>
+          <p>Fresh fish simmered in our signature mala broth, bursting with spicy and numbing flavors.</p>
+        </div>
+      </article>
+      <article class="menu-card" role="listitem" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="Spicy chicken mala dish" loading="lazy" />
+        <div class="menu-card-content">
+          <h3>Mala Chicken</h3>
+          <p>Tender chicken cooked in aromatic mala spices, delivering a perfect balance of heat and savor.</p>
+        </div>
+      </article>
+      <article class="menu-card" role="listitem" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="Mala pork dish with chili oil" loading="lazy" />
+        <div class="menu-card-content">
+          <h3>Mala Pork</h3>
+          <p>Juicy pork slices slow-cooked in specially blended mala sauce, rich and mouthwatering.</p>
+        </div>
+      </article>
+      <article class="menu-card" role="listitem" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="Spicy hotpot with various ingredients" loading="lazy" />
+        <div class="menu-card-content">
+          <h3>Mala Hotpot</h3>
+          <p>Customizable hotpot filled with fresh ingredients immersed in signature spicy mala broth.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" aria-label="About Ivan's Mala Store">
+    <h2>About Us</h2>
+    <p>For over 5 years, Ivan's Mala Store has proudly served the Singapore CBD community with authentic artisan mala cuisine. Our passion is rooted in delivering bold, original flavors with fresh ingredients, crafting an inviting atmosphere where working professionals can unwind and savor a unique dining experience.</p>
+  </section>
+
+  <section id="location" aria-label="Store Location">
+    <h2>Find Us in Singapore CBD</h2>
+    <iframe title="Ivan's Mala Store Location on Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.867854193969!2d103.8497987928429!3d1.2833708466760056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da19091393d16b%3A0xc3f3aae26a2106ba!2sRaffles%20Place%2C%20Singapore!5e0!3m2!1sen!2ssg!4v1686382270702!5m2!1sen!2ssg" loading="lazy" allowfullscreen></iframe>
+    <address>123 Raffles Place, #01-01, Singapore 048617</address>
+  </section>
+
+  <section id="testimonials" aria-label="Customer Testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-list">
+      <blockquote class="testimonial" tabindex="0">
+        <p>Ivan's Mala Store is my go-to lunch spot in the CBD. The mala chicken and hotpot always spice up my day. Friendly staff and cozy ambiance make it a perfect break!</p>
+        <cite>– Sarah L., Finance Executive</cite>
+      </blockquote>
+      <blockquote class="testimonial" tabindex="0">
+        <p>Their artisan mala fish is bursting with flavor, truly authentic. I've recommended it to my whole team and we keep coming back for the experience and quality.</p>
+        <cite>– Jason T., Marketing Manager</cite>
+      </blockquote>
+      <blockquote class="testimonial" tabindex="0">
+        <p>Fantastic mala pork and great portion sizes. The staff remembers my usual order and the vibe makes after-work meetups warm and welcoming.</p>
+        <cite>– Amanda S., HR Consultant</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="contact" aria-label="Contact & Reservation">
+    <h2>Contact & Pre-Order / Reservation</h2>
+    <form id="contactForm" novalidate>
+      <label for="nameContact">Name</label>
+      <input type="text" id="nameContact" name="nameContact" required aria-required="true" autocomplete="name" placeholder="Your full name" />
+      <label for="emailContact">Email</label>
+      <input type="email" id="emailContact" name="emailContact" required aria-required="true" autocomplete="email" placeholder="you@example.com" />
+      <label for="messageContact">Message / Pre-order details</label>
+      <textarea id="messageContact" name="messageContact" placeholder="Let us know your inquiry or pre-order request"></textarea>
+      <button type="submit" aria-label="Send inquiry or reservation request">Send Request</button>
+      <div class="status-message" aria-live="polite" role="status" id="contactStatus"></div>
+    </form>
+    <p class="cta" style="text-align:center;margin-top:1rem;font-weight:600;color:var(--primary-dark);">Visit us in-store for a unique mala dining experience! <br />We can't wait to welcome you.</p>
+  </section>
+
+  <section id="newsletter" aria-label="Newsletter and Email Update">
+    <h3>Join Our Mala Lovers Club</h3>
+    <p style="max-width:650px;margin:0 auto 1rem;text-align:center;color:var(--text-light);font-weight:500;">Sign up for exclusive promotions, pre-order offers & the latest mala updates!</p>
+    <form id="registerForm" aria-label="Newsletter signup form">
+      <div class="form-group-inline">
+        <input type="email" name="emailRegister" id="emailRegister" aria-label="Email address for sign up" placeholder="Your email" autocomplete="email" required />
+        <input type="text" name="nameRegister" id="nameRegister" aria-label="Name for sign up" placeholder="Your name" autocomplete="name" required />
+        <button type="submit" aria-label="Register to newsletter">Sign Up</button>
+      </div>
+      <div class="newsletter-status" aria-live="polite" role="status" id="registerStatus"></div>
+    </form>
+    <hr style="margin:2.4rem auto 2rem;max-width:520px;border-color:#f2e6d9" />
+    <h3>Update Your Registered Email</h3>
+    <form id="updateEmailForm" aria-label="Update registered email form">
+      <div class="form-group-inline" style="justify-content:center;">
+        <input type="email" id="oldEmail" aria-label="Current registered email" placeholder="Current email" required autocomplete="email" />
+        <input type="email" id="newEmail" aria-label="New email to update" placeholder="New email" required autocomplete="email" />
+        <button type="submit" aria-label="Update email">Update Email</button>
+      </div>
+      <div class="update-status" aria-live="polite" role="status" id="updateStatus"></div>
+    </form>
+  </section>
+
+  <section class="social-share" aria-label="Social media sharing">
+    <h2 style="display:none;">Share & Connect</h2>
+    <button id="shareFb" aria-label="Share on Facebook" title="Share on Facebook">Facebook</button>
+    <button id="shareTw" aria-label="Share on Twitter" title="Share on Twitter">Twitter</button>
+  </section>
+</main>
+
+<footer>
+  &copy; 2024 Ivan's Mala Store &bull; 123 Raffles Place, Singapore CBD &bull; <a href="mailto:contact@ivansmala.store">contact@ivansmala.store</a>
+</footer>
+
+<script>
+  const siteId = new URLSearchParams(window.location.search).get('id') || '';
+
+  async function registerUser(email, name) {
+    try {
+      const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ action: 'register', email, name, websiteId: siteId, source: window.location.href })
+      });
+      const data = await res.json();
+      return data.success ? 'Registered successfully!' : (data.message || 'Registration failed');
+    } catch(e) { return 'Network error. Please try again.'; }
+  }
+
+  async function updateUserEmail(oldEmail, newEmail) {
+    try {
+      const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ action: 'update', oldEmail, newEmail, websiteId: siteId })
+      });
+      const data = await res.json();
+      return data.success ? 'Email updated successfully!' : (data.message || 'Update failed');
+    } catch(e) { return 'Network error. Please try again.'; }
+  }
+
+  // Register form handling
+  const registerForm = document.getElementById('registerForm');
+  const registerStatus = document.getElementById('registerStatus');
+  registerForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    registerStatus.textContent = 'Signing up...';
+    const email = registerForm.emailRegister.value.trim();
+    const name = registerForm.nameRegister.value.trim();
+    if (!email || !name) {
+      registerStatus.textContent = 'Please fill in both email and name.';
+      return;
+    }
+    const msg = await registerUser(email, name);
+    registerStatus.textContent = msg;
+    if(msg === 'Registered successfully!') registerForm.reset();
+  });
+
+  // Update email form handling
+  const updateEmailForm = document.getElementById('updateEmailForm');
+  const updateStatus = document.getElementById('updateStatus');
+  updateEmailForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    updateStatus.textContent = 'Updating email...';
+    const oldEmail = updateEmailForm.oldEmail.value.trim();
+    const newEmail = updateEmailForm.newEmail.value.trim();
+    if (!oldEmail || !newEmail) {
+      updateStatus.textContent = 'Please fill in both current and new email.';
+      return;
+    }
+    if(oldEmail.toLowerCase() === newEmail.toLowerCase()) {
+      updateStatus.textContent = 'New email must be different.';
+      return;
+    }
+    const msg = await updateUserEmail(oldEmail, newEmail);
+    updateStatus.textContent = msg;
+    if(msg === 'Email updated successfully!') updateEmailForm.reset();
+  });
+
+  // Contact & reservation form handling (send email + name + message as "content")
+  const contactForm = document.getElementById('contactForm');
+  const contactStatus = document.getElementById('contactStatus');
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    contactStatus.textContent = 'Sending request...';
+    const name = contactForm.nameContact.value.trim();
+    const email = contactForm.emailContact.value.trim();
+    const message = contactForm.messageContact.value.trim() || '(No message)';
+    if (!name || !email) {
+      contactStatus.textContent = 'Please fill in your name and email.';
+      return;
+    }
+    try {
+      const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+        method: 'POST', 
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ action: 'register', email, name, content: message, websiteId: siteId, source: window.location.href })
+      });
+      const data = await res.json();
+      if (data.success) {
+        contactStatus.textContent = 'Request sent successfully! We will contact you soon.';
+        contactForm.reset();
+      } else {
+        contactStatus.textContent = data.message || 'Failed to send request.';
+      }
+    } catch {
+      contactStatus.textContent = 'Network error. Please try again.';
+    }
+  });
+
+  // Social share buttons
+  function popupCenter(url, title, w, h) {
+    const dualScreenLeft = window.screenLeft !== undefined ? window.screenLeft : screen.left;
+    const dualScreenTop = window.screenTop !== undefined ? window.screenTop : screen.top;
+    const width = window.innerWidth || document.documentElement.clientWidth || screen.width;
+    const height = window.innerHeight || document.documentElement.clientHeight || screen.height;
+    const left = ((width / 2) - (w / 2)) + dualScreenLeft;
+    const top = ((height / 2) - (h / 2)) + dualScreenTop;
+    return window.open(url, title, `scrollbars=yes,width=${w},height=${h},top=${top},left=${left}`);
+  }
+
+  const shareUrl = encodeURIComponent(window.location.href);
+  const shareText = encodeURIComponent("Experience authentic artisan mala food at Ivan's Mala Store in Singapore CBD!");
+
+  document.getElementById('shareFb').addEventListener('click', () => {
+    const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
+    popupCenter(fbUrl, 'Share on Facebook', 600, 400);
+  });
+
+  document.getElementById('shareTw').addEventListener('click', () => {
+    const twUrl = `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`;
+    popupCenter(twUrl, 'Share on Twitter', 600, 400);
+  });
+</script>
+</body>
+</html>
